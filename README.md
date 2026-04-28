@@ -1,58 +1,261 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center"> Laravel CRUD Lab</h1>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <a href="https://laravel.com/docs/13.x"> <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" /> </a>
+  <a href="https://www.php.net/">  <img src="https://img.shields.io/badge/PHP-8.0+-777BB4?style=for-the-badge&logo=php&logoColor=white" /> </a>
+  <a href="https://www.mysql.com/">  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" /> </a>
+  <a href="https://getcomposer.org/">  <img src="https://img.shields.io/badge/Composer-Dependency_Manager-885630?style=for-the-badge&logo=composer&logoColor=white" /> </a>
+  <a href="https://getbootstrap.com/">  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" /> </a>
+  <a href="https://nodejs.org/en">  <img src="https://img.shields.io/badge/Node.js-NPM-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" /> </a>
+  <a href="https://code.visualstudio.com/">  <img src="https://img.shields.io/badge/VS_Code-Editor-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" /> </a>
+  <a>  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" /> </a>
 </p>
 
-## About Laravel
+<p align="center">
+  Implementación de un sistema <strong>CRUD (Create, Read, Update, Delete en siguiendo el patrón MVC y utilizando herramientas modernas del ecosistema PHP.
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Objetivo del Laboratorio
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Desarrollar un CRUD completo en Laravel que permita gestionar productos, aplicando el patrón **Modelo–Vista–Controlador (MVC)**, utilizando migraciones, modelos, controladores, rutas y vistas.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ¿Qué es un CRUD?
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+CRUD representa las cuatro operaciones básicas sobre datos:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Operación  | Acción     | Ejemplo               |
+| ---------- | ---------- | --------------------- |
+| **Create** | Crear      | Registrar un producto |
+| **Read**   | Leer       | Listar productos      |
+| **Update** | Actualizar | Editar un producto    |
+| **Delete** | Eliminar   | Borrar un producto    |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Arquitectura MVC en Laravel
+
+| Capa            | Carpeta                 | Función                 |
+| --------------- | ----------------------- | ----------------------- |
+| **Modelo**      | `app/Models/`           | Maneja la base de datos |
+| **Vista**       | `resources/views/`      | Interfaz del usuario    |
+| **Controlador** | `app/Http/Controllers/` | Lógica de la aplicación |
+
+---
+
+## Flujo del CRUD en Laravel
+
+El flujo completo implementado fue:
+
+1. Crear proyecto Laravel
+2. Configurar `.env`
+3. Crear modelo + migración
+4. Ejecutar migraciones
+5. Generar CRUD automáticamente
+6. Configurar rutas
+7. Probar operaciones
+
+---
+
+## Creación del Proyecto
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer global require laravel/installer
+laravel new crud_ejemplo
+cd crud_ejemplo
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Configuración del Entorno
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+Editar `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+DB_DATABASE=crud_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Limpieza de Configuración
 
-## License
+```bash
+php artisan config:clear
+php artisan cache:clear
+php artisan config:cache
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Creación del Modelo + Migración
+
+```bash
+php artisan make:model Product -m
+```
+
+### Estructura de la tabla
+
+```php
+$table->id();
+$table->string('description');
+$table->double('price',8,2);
+$table->integer('stock');
+$table->timestamps();
+```
+
+---
+
+## Migraciones
+
+```bash
+php artisan migrate
+```
+
+### Comandos importantes
+
+```bash
+php artisan migrate
+php artisan migrate:rollback
+php artisan migrate:fresh
+php artisan migrate:status
+```
+
+---
+
+## Generación Automática del CRUD
+
+Se utilizó el paquete:
+
+```bash
+composer require ibex/crud-generator --dev
+```
+
+### Publicar configuración
+
+```bash
+php artisan vendor:publish --tag=crud
+```
+
+### Generar CRUD
+
+```bash
+php artisan make:crud products
+```
+
+### ¿Qué genera?
+
+* Modelo
+* Controlador
+* Vistas
+* Rutas
+* Formularios
+
+---
+
+## Rutas CRUD
+
+```php
+use App\Http\Controllers\ProductController;
+
+Route::resource('products', ProductController::class);
+```
+
+### Endpoints generados
+
+| Método | Ruta                | Acción  |
+| ------ | ------------------- | ------- |
+| GET    | /products           | index   |
+| GET    | /products/create    | create  |
+| POST   | /products           | store   |
+| GET    | /products/{id}      | show    |
+| GET    | /products/{id}/edit | edit    |
+| PUT    | /products/{id}      | update  |
+| DELETE | /products/{id}      | destroy |
+
+---
+
+## Ejecución del Proyecto
+
+```bash
+composer install
+npm install
+npm run dev
+php artisan serve
+```
+
+---
+
+## Seguridad: $fillable
+
+```php
+protected $fillable = [
+    'description',
+    'price',
+    'stock'
+];
+```
+
+### ¿Por qué es importante?
+
+Evita vulnerabilidades de **asignación masiva**, permitiendo solo campos seguros.
+
+---
+
+## Problemas Comunes
+
+| Problema                     | Solución                            |
+| ---------------------------- | ----------------------------------- |
+| Error de longitud de cadenas | `Schema::defaultStringLength(191);` |
+| Cambios no reflejados        | `composer dump-autoload`            |
+| Error con Vite               | Verificar `resources/sass/app.scss` |
+| Problema conexión BD         | Revisar `.env`                      |
+
+---
+
+## Resultado
+
+El sistema permite:
+
+* Crear productos
+* Listarlos
+* Editarlos
+* Eliminarlos
+
+Todo bajo una estructura organizada y escalable.
+<img width="1345" height="257" alt="Captura de pantalla 2026-04-28 180357" src="https://github.com/user-attachments/assets/e8c5cd79-a37e-4966-875b-3c33cfffce94" />
+<img width="1339" height="428" alt="image" src="https://github.com/user-attachments/assets/d9035a9d-9c2f-4e0b-8032-bf0fade24642" />
+
+---
+
+## Referencias
+
+* Documentación oficial de Laravel
+* Composer
+* Bootstrap
+
+---
+
+<div align="center">
+
+### Información
+
+| Campo      | Detalle                    |
+| ---------- | -------------------------- |
+| Nombre     | Aaron Ortiz                |
+| Curso      | Desarrollo de Software VII |
+| Instructor | Ing. Irina Fong            |
+
+---
+
+**Laboratorio — CRUD en Laravel | Patrón MVC**
+
+</div>
